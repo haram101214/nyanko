@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nyanko-personal-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    numInstances: 1
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
+      - key: ENABLE_LIVE
+        value: "0"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: PRIVATE_DATA_DIR
+        value: /app/private-data
