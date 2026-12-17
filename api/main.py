@@ -87,6 +87,9 @@ def origin_check(request):
     allowed = {request.url.scheme + '://' + request.url.netloc}
     configured = os.getenv('APP_ORIGIN', '').rstrip('/')
     render_origin = os.getenv('RENDER_EXTERNAL_URL', '').rstrip('/')
+    railway_domain = os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip()
+    if railway_domain:
+        allowed.add('https://' + railway_domain)
     if configured:
         allowed.add(configured)
     if render_origin:
