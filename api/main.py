@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.getenv('PRIVATE_DATA_DIR', str(ROOT / 'private-data'))).resolve()
 PASSWORD = os.getenv('APP_PASSWORD', '')
 REQUIRE_PW = bool(PASSWORD)
-if REQUIRE_PW and len(PASSWORD) < 16:
-    raise RuntimeError('APP_PASSWORD must be at least 16 characters (or leave it unset to disable the password).')
+if REQUIRE_PW and len(PASSWORD) < 4:
+    raise RuntimeError('APP_PASSWORD must be at least 4 characters (or leave it unset to disable the password).')
 PW_HASH = hashlib.sha256(PASSWORD.encode()).digest()
 del PASSWORD
 LIVE = os.getenv('ENABLE_LIVE', '0') == '1'
