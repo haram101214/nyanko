@@ -4,9 +4,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     && useradd --create-home --uid 10001 appuser
-COPY backend ./backend
+COPY api ./backend
 COPY site ./site
-COPY LICENSE.txt ./LICENSE.txt
 RUN mkdir -p /app/private-data && chown -R appuser:appuser /app
 USER appuser
 EXPOSE 10000
