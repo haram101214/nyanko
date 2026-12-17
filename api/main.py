@@ -24,8 +24,9 @@ from catfood_backend import Backend, Item, read_item, write_item, new_value, INT
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.getenv('PRIVATE_DATA_DIR', str(ROOT / 'private-data'))).resolve()
 PASSWORD = os.getenv('APP_PASSWORD', '')
-if len(PASSWORD) < 16:
-    raise RuntimeError('Set APP_PASSWORD to at least 16 characters in the hosting environment settings.')
+REQUIRE_PW = bool(PASSWORD)
+if REQUIRE_PW and len(PASSWORD) < 16:
+    raise RuntimeError('APP_PASSWORD must be at least 16 characters (or leave it unset to disable the password).')
 PW_HASH = hashlib.sha256(PASSWORD.encode()).digest()
 del PASSWORD
 LIVE = os.getenv('ENABLE_LIVE', '0') == '1'
@@ -175,7 +176,7 @@ def login(request, data):
         if len(ATTEMPTS) >= 6:
             raise HTTPException(429,'로그인 시도가 많습니다. 1분 뒤 다시 시도하세요.')
         ATTEMPTS.append(now)
-        if not isinstance(password,str) or len(password)>512 or not hmac.compare_digest(hashlib.sha256(password.encode()).digest(), PW_HASH):
+        if REQUIRE_PW and (not isinstance(password,str) or len(password)>512 or not hmac.compare_digest(hashlib.sha256(password.encode()).digest(), PW_HASH)):
             raise HTTPException(401,'비밀번호가 맞지 않습니다.')
         purge()
         if ACTIVE:

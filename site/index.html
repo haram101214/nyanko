@@ -89,6 +89,10 @@ async function resumeHost(){
  try{const s=await requestAPI('status');csrfToken=s.csrf;hostUI(s.mode);attachBridge();updateNativeState(s.state);nativeMessage(s.message);render();renderCart()}
  catch{nativeReady=false;hostStatus.textContent='호스팅 앱 비밀번호로 로그인하세요. 연결 실패가 계속되면 Python 배포 및 /api 설정을 확인하세요.'}
 }
+async function autoLogin(){
+ try{const r=await requestAPI('login',{password:''});csrfToken=r.csrf;hostUI(r.mode);attachBridge();await resumeHost();document.getElementById('hostLogin').style.display='none'}
+ catch{await resumeHost()}
+}
 document.getElementById('hostLoginButton').onclick=async()=>{
  const el=document.getElementById('hostPassword');let pw=el.value;el.value='';
  try{const r=await requestAPI('login',{password:pw});csrfToken=r.csrf;hostUI(r.mode);attachBridge();await resumeHost()}
@@ -103,6 +107,6 @@ document.getElementById('hostLogout').onclick=async()=>{
 document.getElementById('hostBackup').onclick=async()=>{
  try{const r=await fetch('/api/backup',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfToken},body:'{}'});if(!r.ok)throw Error('백업을 받을 수 없습니다. 로그인/실제 세이브 상태를 확인하세요.');const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.download='private_save_backup.sav';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){hostStatus.textContent=e.message}
 };
-resumeHost();
+autoLogin();
 </script>
 </body></html>
