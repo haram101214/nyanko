@@ -18,7 +18,7 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from .adapter import DesktopAPI
+from adapter import DesktopAPI
 from catfood_backend import Backend, Item, read_item, write_item, new_value, INT32, UserError
 
 ROOT = Path(__file__).resolve().parent.parent
